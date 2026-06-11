@@ -1,0 +1,19 @@
+{
+  "1": [
+    {
+      "fact": "Customer preference: i want to return the order.",
+      "source_message": "i want to return the order",
+      "created_at": "2026-06-10T09:53:35.619218"
+    },
+    {
+      "fact": "Customer preference: i want to return this order.",
+      "source_message": "i want to return this order",
+      "created_at": "2026-06-10T09:54:27.846823"
+    },
+    {
+      "fact": "Customer preference: i want return this order.",
+      "source_message": "i want return this order",
+      "created_at": "2026-06-10T11:05:53.037040"
+    }
+  ]
+}

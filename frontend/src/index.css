@@ -1,0 +1,1967 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --surface-elevated: #FFFFFF;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --primary: #6366F1;
+    --secondary: #8B5CF6;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --shadow-soft: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  .dark {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface-muted: #334155;
+    --surface-elevated: #263449;
+    --text: #F1F5F9;
+    --text-muted: #CBD5E1;
+    --border: #334155;
+    --shadow-soft: none;
+  }
+
+  * {
+    @apply transition-colors duration-150 ease-in-out;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    @apply antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.9375rem;
+  }
+
+  ::selection {
+    @apply bg-indigo-100 text-indigo-950;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .lav-gradient {
+    background-image: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  }
+
+  .lav-surface {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    @apply backdrop-blur-md;
+  }
+
+  .lav-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    @apply rounded-2xl backdrop-blur transition-all duration-200 hover:-translate-y-0.5;
+  }
+
+  .lav-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    @apply h-12 rounded-xl px-4 py-3 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 focus:ring-offset-2 dark:focus:ring-offset-slate-900;
+  }
+
+  .lav-button {
+    @apply rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all duration-150 hover:scale-[1.02] disabled:opacity-50;
+    background-image: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  }
+
+  .lav-button-soft {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    @apply rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition hover:scale-[1.02] hover:bg-indigo-50 dark:hover:bg-slate-700;
+  }
+
+  .lav-blob {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+    animation: lavender-drift 12s ease-in-out infinite alternate;
+  }
+}
+
+.app-shell {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-surface {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app-muted {
+  color: var(--text-muted);
+}
+
+.page-enter {
+  animation: page-enter 150ms ease-out;
+}
+
+.form-enter {
+  animation: form-enter 300ms ease-out;
+}
+
+.floating-card {
+  animation: float-card 5.5s ease-in-out infinite;
+}
+
+.mesh-gradient {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 22%),
+    radial-gradient(circle at 75% 30%, rgba(255,255,255,0.22), transparent 24%),
+    radial-gradient(circle at 48% 75%, rgba(255,255,255,0.18), transparent 28%);
+  animation: mesh-shift 8s ease-in-out infinite alternate;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes form-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes mesh-shift {
+  from { transform: scale(1) translate3d(0, 0, 0); filter: hue-rotate(0deg); }
+  to { transform: scale(1.08) translate3d(12px, -10px, 0); filter: hue-rotate(8deg); }
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes lavender-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  100% { transform: translate3d(28px, -22px, 0) scale(1.08); opacity: 0.85; }
+}
+
+/* Smooth scrollbar for chat window */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+
+/* Typing bounce */
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); }
+  40%           { transform: translateY(-6px); }
+}
+.bounce-dot {
+  animation: bounce-dot 1.2s infinite;
+}
+.bounce-dot:nth-child(2) { animation-delay: 0.2s; }
+.bounce-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.support-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
+}
+
+.support-route {
+  stroke-dasharray: 10 18;
+  animation: support-route-flow 8s linear infinite;
+}
+
+.support-route-b {
+  animation-duration: 10s;
+  animation-delay: -1.5s;
+}
+
+.support-route-c {
+  animation-duration: 12s;
+  animation-delay: -2.5s;
+}
+
+.support-packet {
+  animation: support-packet-drift 5.5s ease-in-out infinite alternate;
+}
+
+.workflow-step {
+  animation: workflow-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes support-route-flow {
+  to { stroke-dashoffset: -180; }
+}
+
+@keyframes support-packet-drift {
+  0% { transform: translate3d(0, 0, 0) scale(0.82); opacity: 0.45; }
+  50% { opacity: 1; }
+  100% { transform: translate3d(110px, 18px, 0) scale(1.08); opacity: 0.72; }
+}
+
+@keyframes workflow-pulse {
+  0%, 100% {
+    border-color: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.08);
+    box-shadow: none;
+  }
+  45%, 65% {
+    border-color: rgba(6,182,212,0.55);
+    background: rgba(6,182,212,0.16);
+    box-shadow: 0 0 24px rgba(6,182,212,0.2);
+  }
+}
+
+/* =========================================================
+   DARK THEME PROFESSIONAL UI FIX
+   Paste this at the VERY BOTTOM of frontend/src/index.css
+   ========================================================= */
+
+:root {
+  --app-bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --card: #ffffff;
+  --card-soft: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #4f46e5;
+  --secondary: #8b5cf6;
+  --cyan: #06b6d4;
+}
+
+.dark {
+  --app-bg: #0b1220;
+  --surface: #111827;
+  --surface-muted: #1e293b;
+  --card: #1e293b;
+  --card-soft: #263449;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --primary: #7c3aed;
+  --secondary: #8b5cf6;
+  --cyan: #22d3ee;
+}
+
+.dark body,
+.dark .app-shell {
+  background:
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.16), transparent 35%),
+    radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.08), transparent 32%),
+    #0b1220 !important;
+  color: #f8fafc !important;
+}
+
+/* Main page area */
+.dark main,
+.dark .page-enter {
+  background:
+    radial-gradient(circle at 70% 0%, rgba(124, 58, 237, 0.1), transparent 28%),
+    #0b1220 !important;
+  color: #f8fafc !important;
+}
+
+/* Header and sidebar */
+.dark header,
+.dark aside {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+  backdrop-filter: blur(18px);
+}
+
+.dark aside {
+  box-shadow: 20px 0 80px rgba(0, 0, 0, 0.25);
+}
+
+/* General text fixes */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark p,
+.dark span,
+.dark label,
+.dark strong,
+.dark b,
+.dark div {
+  color: inherit;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4 {
+  color: #f8fafc !important;
+}
+
+.dark p,
+.dark label,
+.dark .text-gray-500,
+.dark .text-gray-600,
+.dark .text-slate-500,
+.dark .text-slate-600,
+.dark .text-slate-700,
+.dark .text-\[var\(--text-muted\)\] {
+  color: #cbd5e1 !important;
+}
+
+/* Cards */
+.dark .lav-card,
+.dark .lav-surface,
+.dark .rounded-2xl,
+.dark .rounded-3xl,
+.dark .rounded-xl,
+.dark .border {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-\[var\(--surface\)\],
+.dark .bg-\[var\(--card\)\] {
+  background: rgba(30, 41, 59, 0.88) !important;
+  color: #f8fafc !important;
+}
+
+/* Professional card appearance */
+.dark .lav-card,
+.dark .lav-surface,
+.dark [class*="shadow"],
+.dark .card,
+.dark article,
+.dark section > .border,
+.dark main .border {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Inputs, selects, textarea */
+.dark input,
+.dark select,
+.dark textarea {
+  background: #172033 !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18) !important;
+  outline: none !important;
+}
+
+/* Buttons */
+.dark button {
+  color: inherit;
+}
+
+.dark button.bg-white,
+.dark .bg-white button,
+.dark button[class*="bg-white"] {
+  background: #f8fafc !important;
+  color: #312e81 !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+.dark .lav-button,
+.dark button[type="submit"],
+.dark .bg-indigo-600,
+.dark .bg-violet-600,
+.dark .bg-purple-600 {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.32) !important;
+}
+
+.dark .lav-button:hover,
+.dark button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 55px rgba(99, 102, 241, 0.42) !important;
+}
+
+/* Fix disabled-looking quick action buttons */
+.dark .dashboard-action,
+.dark main button:not([type="submit"]) {
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.dark main button:not([type="submit"]):hover {
+  background: rgba(139, 92, 246, 0.18);
+  color: #ffffff;
+}
+
+/* Badges / pills */
+.dark .rounded-full {
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.dark .bg-indigo-50,
+.dark .bg-violet-50,
+.dark .bg-purple-50,
+.dark .bg-blue-50 {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #c4b5fd !important;
+}
+
+.dark .bg-green-50 {
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #bbf7d0 !important;
+}
+
+.dark .bg-red-50 {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #fecaca !important;
+}
+
+.dark .bg-yellow-50,
+.dark .bg-amber-50 {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fde68a !important;
+}
+
+/* Dashboard cards */
+.dark .dashboard-card,
+.dark .stat-card,
+.dark main .grid > div {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96)) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+.dark .dashboard-card p,
+.dark .stat-card p {
+  color: #cbd5e1 !important;
+}
+
+/* Shop page product cards */
+.dark .product-card,
+.dark .shop-card {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+.dark .product-card img,
+.dark .shop-card img,
+.dark img {
+  opacity: 0.96;
+}
+
+.dark .product-card h3,
+.dark .shop-card h3 {
+  color: #ffffff !important;
+}
+
+.dark .product-card p,
+.dark .shop-card p {
+  color: #cbd5e1 !important;
+}
+
+/* Cart page */
+.dark .cart-card,
+.dark .order-summary {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.dark .cart-card h3,
+.dark .cart-card p,
+.dark .order-summary h3,
+.dark .order-summary p {
+  color: #f8fafc !important;
+}
+
+/* Orders page */
+.dark .order-card {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f8fafc !important;
+}
+
+.dark .order-card h3,
+.dark .order-card p,
+.dark .order-card span {
+  color: #f8fafc !important;
+}
+
+/* Create ticket page */
+.dark .ticket-form-card,
+.dark .ticket-intake-card {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.dark .ticket-form-card label,
+.dark .ticket-intake-card label {
+  color: #e2e8f0 !important;
+}
+
+.dark .selected-order-box,
+.dark .ai-triage-box {
+  background: rgba(99, 102, 241, 0.14) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+  color: #e0e7ff !important;
+}
+
+.dark .attachment-box {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border: 1px dashed rgba(148, 163, 184, 0.45) !important;
+  color: #cbd5e1 !important;
+}
+
+/* My tickets page */
+.dark .ticket-card,
+.dark .ticket-list-card {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.dark .ticket-card h3,
+.dark .ticket-card p,
+.dark .ticket-card span {
+  color: #f8fafc !important;
+}
+
+/* Chat page */
+.dark .chat-shell,
+.dark .chat-area {
+  background:
+    radial-gradient(circle at 40% 0%, rgba(99, 102, 241, 0.1), transparent 34%),
+    #f8fbff !important;
+}
+
+.dark .chat-message-ai {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+.dark .chat-message-user {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+  color: #ffffff !important;
+}
+
+/* If your chat uses generic cards */
+.dark .chat-area .rounded-2xl,
+.dark .chat-area .rounded-xl {
+  color: #0f172a;
+}
+
+/* Knowledge base */
+.dark .knowledge-card,
+.dark .kb-card {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.dark .knowledge-card h3,
+.dark .knowledge-card p,
+.dark .kb-card h3,
+.dark .kb-card p {
+  color: #f8fafc !important;
+}
+
+/* Profile page */
+.dark .profile-card,
+.dark .profile-section {
+  background: linear-gradient(180deg, #1e293b, #172033) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.dark .profile-card h3,
+.dark .profile-card p,
+.dark .profile-card label,
+.dark .profile-section h3,
+.dark .profile-section p,
+.dark .profile-section label {
+  color: #f8fafc !important;
+}
+
+.dark .profile-hero,
+.dark .profile-header {
+  background: linear-gradient(135deg, #6d28d9, #4f46e5, #06b6d4) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 28px 90px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* Tables */
+.dark table {
+  color: #f8fafc !important;
+}
+
+.dark th {
+  color: #cbd5e1 !important;
+}
+
+.dark td {
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+/* Toasts */
+.dark [role="status"],
+.dark .Toastify__toast {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Scrollbar polish */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Light theme card polish too */
+.lav-card,
+.lav-surface,
+.rounded-2xl.border,
+.rounded-3xl.border {
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.lav-card:hover,
+.rounded-2xl.border:hover,
+.rounded-3xl.border:hover {
+  transform: translateY(-1px);
+}
+
+/* Fix unreadable text caused by hardcoded black classes */
+.dark .text-black,
+.dark .text-slate-900,
+.dark .text-gray-900,
+.dark .text-zinc-900 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-800,
+.dark .text-gray-800,
+.dark .text-zinc-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-700,
+.dark .text-gray-700,
+.dark .text-zinc-700 {
+  color: #cbd5e1 !important;
+}
+
+/* Fix hardcoded light backgrounds in dark mode */
+.dark .bg-slate-100,
+.dark .bg-gray-100,
+.dark .bg-zinc-100 {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.dark .bg-slate-200,
+.dark .bg-gray-200,
+.dark .bg-zinc-200 {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* Mobile polish */
+@media (max-width: 768px) {
+  .dark main {
+    background: #0b1220 !important;
+  }
+
+  .dark .rounded-2xl,
+  .dark .rounded-3xl {
+    border-radius: 18px !important;
+  }
+}
+
+
+
+/* =========================================================
+   FINAL DARK THEME READABILITY FIX
+   Paste this at the VERY BOTTOM of frontend/src/index.css
+   ========================================================= */
+
+html.dark,
+html.dark body,
+html.dark #root {
+  background: #0b1220 !important;
+  color: #f8fafc !important;
+}
+
+html.dark {
+  --surface: #0b1220;
+  --surface-muted: #111827;
+  --card: #172033;
+  --border: rgba(148, 163, 184, 0.26);
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --primary: #8b5cf6;
+}
+
+/* Main app surfaces */
+html.dark main,
+html.dark section,
+html.dark .dashboard-card,
+html.dark .lav-card,
+html.dark .card,
+html.dark [class*="lav-card"],
+html.dark [class*="dashboard-card"] {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98)) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Kill unreadable white / pale blocks in dark mode */
+html.dark .bg-white,
+html.dark [class*="bg-white"],
+html.dark [class*="bg-gray-50"],
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-[#F8FAFC]"],
+html.dark [class*="bg-[#EEF2FF]"],
+html.dark [class*="bg-indigo-50"],
+html.dark [class*="bg-cyan-50"],
+html.dark [class*="bg-blue-50"],
+html.dark [class*="bg-emerald-50"],
+html.dark [class*="bg-green-50"],
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-red-50"] {
+  background: rgba(30, 41, 59, 0.96) !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+/* Text colors that became invisible */
+html.dark [class*="text-gray-"],
+html.dark [class*="text-slate-"],
+html.dark [class*="text-[#0F172A]"],
+html.dark [class*="text-[#475569]"],
+html.dark [class*="text-[#64748B]"],
+html.dark [class*="text-indigo-700"],
+html.dark [class*="text-cyan-700"],
+html.dark [class*="text-emerald-700"],
+html.dark [class*="text-green-700"],
+html.dark [class*="text-amber-700"],
+html.dark [class*="text-red-700"] {
+  color: #f8fafc !important;
+}
+
+html.dark p,
+html.dark label,
+html.dark span,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark li,
+html.dark small {
+  color: inherit;
+}
+
+/* Inputs/selects/textareas */
+html.dark input,
+html.dark select,
+html.dark textarea,
+html.dark .lav-input {
+  background: #111827 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+  box-shadow: none !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.dark select option {
+  background: #111827 !important;
+  color: #f8fafc !important;
+}
+
+/* Buttons and filter pills */
+html.dark button:not(.lav-button):not([class*="bg-indigo-600"]):not([class*="bg-purple"]):not([class*="lav-gradient"]) {
+  border-color: rgba(148, 163, 184, 0.32) !important;
+}
+
+html.dark button[class*="bg-white"],
+html.dark button[class*="bg-gray"],
+html.dark button[class*="bg-slate"],
+html.dark .lav-button-soft {
+  background: #111827 !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+}
+
+html.dark .lav-button,
+html.dark [class*="bg-indigo-600"] {
+  background: linear-gradient(135deg, #6d5dfc, #9b5cff) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Status/category badges must not become white text on white */
+html.dark [class*="rounded-full"][class*="bg-white"],
+html.dark [class*="rounded-full"][class*="bg-slate"],
+html.dark [class*="rounded-full"][class*="bg-gray"],
+html.dark [class*="rounded-full"][class*="bg-indigo"],
+html.dark [class*="rounded-full"][class*="bg-cyan"],
+html.dark [class*="rounded-full"][class*="bg-emerald"],
+html.dark [class*="rounded-full"][class*="bg-amber"],
+html.dark [class*="rounded-full"][class*="bg-red"] {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #e0e7ff !important;
+  border-color: rgba(129, 140, 248, 0.42) !important;
+}
+
+/* Chat page: remove the big white reading area in dark mode */
+html.dark [class*="from-white"],
+html.dark [class*="via-white"],
+html.dark [class*="to-white"],
+html.dark [class*="from-slate-50"],
+html.dark [class*="via-slate-50"],
+html.dark [class*="to-slate-50"] {
+  background: linear-gradient(180deg, #111827, #0b1220) !important;
+  color: #f8fafc !important;
+}
+
+/* Recharts labels / chart text */
+html.dark .recharts-text,
+html.dark .recharts-cartesian-axis-tick-value,
+html.dark .recharts-legend-item-text {
+  fill: #cbd5e1 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+  color: #f8fafc !important;
+}
+
+/* Profile special fixes */
+html.dark .profile-card,
+html.dark .profile-card * {
+  color: #f8fafc !important;
+}
+
+html.dark .profile-hero,
+html.dark .profile-hero * {
+  color: #ffffff !important;
+}
+
+/* Keep dangerous/warning buttons readable */
+html.dark [class*="Clear AI memory"],
+html.dark [class*="text-red"] {
+  color: #fecaca !important;
+}
+
+/* =========================================================
+   FINAL CHAT DARK MODE FIX
+   Paste at the VERY BOTTOM of frontend/src/index.css
+   ========================================================= */
+
+/* Main chat page white area fix */
+.chat-page,
+.chat-shell,
+.chat-main,
+.chat-window,
+.chat-body,
+.chat-messages,
+.chat-conversation,
+.messages-area,
+.ai-chat-main,
+.ai-chat-body,
+.ai-chat-panel,
+.customer-chat-body,
+[class*="chat-body"],
+[class*="chat-window"],
+[class*="chat-messages"],
+[class*="conversation"] {
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.14), transparent 35%),
+    linear-gradient(135deg, #0b1120 0%, #111827 48%, #172033 100%) !important;
+  color: #f8fafc !important;
+}
+
+/* The large white center chat canvas */
+.chat-page > div,
+.chat-main > div,
+.chat-window > div,
+.ai-chat-main > div,
+.customer-chat-body > div {
+  background-color: transparent !important;
+}
+
+/* Fix any direct white section inside chat */
+#root main,
+main .chat-body,
+main .chat-messages,
+main .chat-window {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.18), transparent 28%),
+    linear-gradient(180deg, #0f172a 0%, #111827 100%) !important;
+}
+
+/* AI message card */
+.chat-message.ai,
+.message.ai,
+.ai-message,
+.bot-message,
+[class*="ai-message"],
+[class*="bot-message"] {
+  background: linear-gradient(135deg, #1e293b, #111827) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* User message bubble */
+.chat-message.user,
+.message.user,
+.user-message,
+[class*="user-message"] {
+  background: linear-gradient(135deg, #5b4bff, #7c3aed) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 18px 40px rgba(91, 75, 255, 0.28) !important;
+}
+
+/* Chat labels */
+.chat-message small,
+.message small,
+.ai-message small,
+.bot-message small,
+.user-message small,
+[class*="message"] small {
+  color: #cbd5e1 !important;
+}
+
+/* Chat header should stay dark and premium */
+.chat-header,
+.ai-chat-header,
+.customer-chat-header,
+[class*="chat-header"] {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94)) !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Right order sidebar */
+.chat-sidebar,
+.order-sidebar,
+.my-orders-panel,
+[class*="orders-panel"],
+[class*="order-sidebar"] {
+  background: linear-gradient(180deg, #172033, #111827) !important;
+  color: #f8fafc !important;
+  border-left: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Order cards inside chat */
+.chat-sidebar .card,
+.order-sidebar .card,
+.my-orders-panel .card,
+[class*="orders-panel"] .card,
+[class*="order-sidebar"] .card {
+  background: linear-gradient(135deg, #111827, #1e293b) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Quick action chips */
+.chat-actions button,
+.quick-actions button,
+.suggestion-chips button,
+[class*="quick"] button,
+[class*="chip"] {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #eef2ff !important;
+  border: 1px solid rgba(129, 140, 248, 0.38) !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.16) !important;
+}
+
+.chat-actions button:hover,
+.quick-actions button:hover,
+.suggestion-chips button:hover,
+[class*="quick"] button:hover,
+[class*="chip"]:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Bottom input composer */
+.chat-input-bar,
+.chat-composer,
+.message-input-bar,
+[class*="chat-input"],
+[class*="composer"] {
+  background: linear-gradient(135deg, #111827, #172033) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+/* Input field */
+.chat-input-bar input,
+.chat-composer input,
+.message-input-bar input,
+.chat-input-bar textarea,
+.chat-composer textarea,
+.message-input-bar textarea {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+}
+
+.chat-input-bar input::placeholder,
+.chat-composer input::placeholder,
+.message-input-bar input::placeholder,
+.chat-input-bar textarea::placeholder,
+.chat-composer textarea::placeholder,
+.message-input-bar textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Send / mic / attachment buttons */
+.chat-input-bar button,
+.chat-composer button,
+.message-input-bar button {
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+
+.chat-input-bar button:last-child,
+.chat-composer button:last-child,
+.message-input-bar button:last-child {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 32px rgba(99, 102, 241, 0.32) !important;
+}
+
+/* Remove any remaining white/light gradient in chat */
+.chat-page *[style*="background: white"],
+.chat-page *[style*="background-color: white"],
+.chat-page *[style*="background:#fff"],
+.chat-page *[style*="background-color:#fff"],
+.chat-page *[style*="background: #fff"],
+.chat-page *[style*="background-color: #fff"] {
+  background: #111827 !important;
+  color: #f8fafc !important;
+}
+
+/* Strong readable text */
+.chat-page h1,
+.chat-page h2,
+.chat-page h3,
+.chat-page p,
+.chat-page span,
+.chat-page div,
+.chat-page label {
+  color: inherit;
+}
+
+/* Make AI greeting area look premium */
+.chat-page .ai-message:first-of-type,
+.chat-page [class*="ai-message"]:first-of-type {
+  background:
+    linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98)) !important;
+  border: 1px solid rgba(129, 140, 248, 0.35) !important;
+}
+
+/* =========================================================
+   CLEAN PREMIUM CHAT UI FIX — CONSISTENT COLORS
+   Paste at the VERY BOTTOM of frontend/src/index.css
+   ========================================================= */
+
+/* Main AI chat page background */
+html.dark main:has(input[placeholder*="Type or speak"]),
+html.dark main:has(textarea[placeholder*="Type or speak"]) {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(99, 102, 241, 0.16), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.10), transparent 28%),
+    linear-gradient(135deg, #0b1220 0%, #111827 45%, #172033 100%) !important;
+  color: #f8fafc !important;
+}
+
+/* Chat header section */
+html.dark main:has(input[placeholder*="Type or speak"]) > div:first-child,
+html.dark main:has(textarea[placeholder*="Type or speak"]) > div:first-child {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92)) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Main chat message area - no white background */
+html.dark main:has(input[placeholder*="Type or speak"]) .chat-scroll,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .chat-scroll,
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="overflow-y"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="overflow-y"] {
+  background:
+    radial-gradient(circle at 45% 20%, rgba(79, 70, 229, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 32, 0.98)) !important;
+  color: #f8fafc !important;
+}
+
+/* Remove light Tailwind backgrounds inside chat */
+html.dark main:has(input[placeholder*="Type or speak"]) .bg-white,
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="bg-white"],
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="bg-slate-50"],
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="from-white"],
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="to-white"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) .bg-white,
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="bg-white"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="bg-slate-50"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="from-white"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="to-white"] {
+  background: rgba(30, 41, 59, 0.88) !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* AI message bubble */
+html.dark main:has(input[placeholder*="Type or speak"]) .chat-message-ai,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .chat-message-ai,
+html.dark main:has(input[placeholder*="Type or speak"]) .ai-message,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .ai-message,
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="ai-message"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="ai-message"] {
+  background:
+    linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96)) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* User message bubble */
+html.dark main:has(input[placeholder*="Type or speak"]) .chat-message-user,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .chat-message-user,
+html.dark main:has(input[placeholder*="Type or speak"]) .user-message,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .user-message,
+html.dark main:has(input[placeholder*="Type or speak"]) [class*="user-message"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) [class*="user-message"] {
+  background: linear-gradient(135deg, #5b5ff0, #7c3aed) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 18px 42px rgba(99, 102, 241, 0.24) !important;
+}
+
+/* Right orders sidebar */
+html.dark main:has(input[placeholder*="Type or speak"]) aside,
+html.dark main:has(textarea[placeholder*="Type or speak"]) aside {
+  background: linear-gradient(180deg, #111827, #0f172a) !important;
+  border-left: 1px solid rgba(148, 163, 184, 0.20) !important;
+  color: #f8fafc !important;
+}
+
+/* ALL order cards same color - no special 4th order color */
+html.dark main:has(input[placeholder*="Type or speak"]) aside .border,
+html.dark main:has(textarea[placeholder*="Type or speak"]) aside .border {
+  background: linear-gradient(135deg, #172033, #111827) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.20) !important;
+}
+
+/* Remove selected/highlighted order gradient */
+html.dark main:has(input[placeholder*="Type or speak"]) aside .border:hover,
+html.dark main:has(textarea[placeholder*="Type or speak"]) aside .border:hover {
+  background: linear-gradient(135deg, #1e293b, #172033) !important;
+  border-color: rgba(129, 140, 248, 0.42) !important;
+  transform: translateY(-1px);
+}
+
+/* Status badges all consistent */
+html.dark main:has(input[placeholder*="Type or speak"]) aside .rounded-full,
+html.dark main:has(textarea[placeholder*="Type or speak"]) aside .rounded-full {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(129, 140, 248, 0.36) !important;
+}
+
+/* Bottom composer section */
+html.dark main:has(input[placeholder*="Type or speak"]) form,
+html.dark main:has(textarea[placeholder*="Type or speak"]) form {
+  background: linear-gradient(135deg, #111827, #172033) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Quick action chips - all same color */
+html.dark main:has(input[placeholder*="Type or speak"]) form > div:first-child button,
+html.dark main:has(textarea[placeholder*="Type or speak"]) form > div:first-child button {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(129, 140, 248, 0.34) !important;
+  box-shadow: none !important;
+}
+
+/* No special refund/cancel chip color */
+html.dark main:has(input[placeholder*="Type or speak"]) form > div:first-child button:nth-child(n),
+html.dark main:has(textarea[placeholder*="Type or speak"]) form > div:first-child button:nth-child(n) {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #e0e7ff !important;
+}
+
+/* Quick action hover */
+html.dark main:has(input[placeholder*="Type or speak"]) form > div:first-child button:hover,
+html.dark main:has(textarea[placeholder*="Type or speak"]) form > div:first-child button:hover {
+  background: rgba(124, 58, 237, 0.35) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Input field */
+html.dark main:has(input[placeholder*="Type or speak"]) input[placeholder*="Type or speak"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) textarea[placeholder*="Type or speak"] {
+  background: #0b1220 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+html.dark main:has(input[placeholder*="Type or speak"]) input[placeholder*="Type or speak"]::placeholder,
+html.dark main:has(textarea[placeholder*="Type or speak"]) textarea[placeholder*="Type or speak"]::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Attachment and mic buttons */
+html.dark main:has(input[placeholder*="Type or speak"]) form button,
+html.dark main:has(textarea[placeholder*="Type or speak"]) form button {
+  background: #111827 !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow: none !important;
+}
+
+/* Send button only */
+html.dark main:has(input[placeholder*="Type or speak"]) form button[type="submit"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) form button[type="submit"] {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 14px 34px rgba(99, 102, 241, 0.30) !important;
+}
+
+/* New chat button consistent, not extra cyan */
+html.dark main:has(input[placeholder*="Type or speak"]) button,
+html.dark main:has(textarea[placeholder*="Type or speak"]) button {
+  transition: all 0.18s ease !important;
+}
+
+/* Any button outside form should be clean */
+html.dark main:has(input[placeholder*="Type or speak"]) > div button,
+html.dark main:has(textarea[placeholder*="Type or speak"]) > div button {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(129, 140, 248, 0.34) !important;
+  box-shadow: none !important;
+}
+
+/* But keep send button stronger */
+html.dark main:has(input[placeholder*="Type or speak"]) form button[type="submit"],
+html.dark main:has(textarea[placeholder*="Type or speak"]) form button[type="submit"] {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+}
+
+/* All headings and readable text */
+html.dark main:has(input[placeholder*="Type or speak"]) h1,
+html.dark main:has(input[placeholder*="Type or speak"]) h2,
+html.dark main:has(input[placeholder*="Type or speak"]) h3,
+html.dark main:has(input[placeholder*="Type or speak"]) p,
+html.dark main:has(input[placeholder*="Type or speak"]) span,
+html.dark main:has(textarea[placeholder*="Type or speak"]) h1,
+html.dark main:has(textarea[placeholder*="Type or speak"]) h2,
+html.dark main:has(textarea[placeholder*="Type or speak"]) h3,
+html.dark main:has(textarea[placeholder*="Type or speak"]) p,
+html.dark main:has(textarea[placeholder*="Type or speak"]) span {
+  color: inherit;
+}
+
+/* Make subtitles softer */
+html.dark main:has(input[placeholder*="Type or speak"]) .text-slate-500,
+html.dark main:has(input[placeholder*="Type or speak"]) .text-slate-600,
+html.dark main:has(input[placeholder*="Type or speak"]) .text-gray-500,
+html.dark main:has(input[placeholder*="Type or speak"]) .text-gray-600,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .text-slate-500,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .text-slate-600,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .text-gray-500,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+/* Smooth bubble entry */
+html.dark main:has(input[placeholder*="Type or speak"]) .chat-message-ai,
+html.dark main:has(input[placeholder*="Type or speak"]) .chat-message-user,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .chat-message-ai,
+html.dark main:has(textarea[placeholder*="Type or speak"]) .chat-message-user {
+  animation: chatBubbleIn 0.25s ease-out both;
+}
+
+@keyframes chatBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   PERFECT LOGIN DARK THEME FIX
+   Paste this at the VERY BOTTOM of frontend/src/index.css
+   This protects the login page from global dark CSS overrides.
+   ========================================================= */
+
+html.dark .login-shell {
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 60% 40% !important;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(99, 102, 241, 0.18), transparent 28%),
+    radial-gradient(circle at 78% 82%, rgba(34, 211, 238, 0.12), transparent 30%),
+    linear-gradient(135deg, #08111f 0%, #101827 44%, #172033 100%) !important;
+  color: #f8fafc !important;
+  overflow: hidden !important;
+}
+
+/* Left hero area */
+html.dark .login-hero {
+  position: relative !important;
+  min-height: 100vh !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.20), transparent 24%),
+    radial-gradient(circle at 82% 35%, rgba(236, 72, 153, 0.14), transparent 25%),
+    radial-gradient(circle at 82% 78%, rgba(34, 211, 238, 0.14), transparent 30%),
+    linear-gradient(135deg, #0b1220 0%, #111827 45%, #172033 100%) !important;
+  color: #f8fafc !important;
+}
+
+/* Make left side content readable */
+html.dark .login-hero,
+html.dark .login-hero h1,
+html.dark .login-hero h2,
+html.dark .login-hero h3,
+html.dark .login-hero p,
+html.dark .login-hero span,
+html.dark .login-hero div {
+  color: #f8fafc !important;
+}
+
+html.dark .hero-subtitle {
+  color: #e0e7ff !important;
+}
+
+html.dark .hero-desc,
+html.dark .hero-trust {
+  color: #cbd5e1 !important;
+}
+
+/* Floating feature chips */
+html.dark .floating-chip {
+  background: rgba(15, 23, 42, 0.82) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(129, 140, 248, 0.36) !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.34),
+    0 0 32px rgba(99, 102, 241, 0.18) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+html.dark .floating-chip svg {
+  color: #a78bfa !important;
+}
+
+/* Bot icon */
+html.dark .bot-icon {
+  background: rgba(30, 41, 59, 0.82) !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* Mini AI card */
+html.dark .mini-agent-card {
+  background: rgba(15, 23, 42, 0.82) !important;
+  border: 1px solid rgba(148, 163, 184, 0.26) !important;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .mini-bot-face {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #ffffff !important;
+}
+
+html.dark .mini-bubble {
+  background: rgba(248, 250, 252, 0.94) !important;
+  color: #312e81 !important;
+}
+
+html.dark .mini-row {
+  color: #dbeafe !important;
+}
+
+html.dark .success-dot {
+  background: rgba(34, 197, 94, 0.20) !important;
+  color: #bbf7d0 !important;
+}
+
+html.dark .vip-dot {
+  background: rgba(245, 158, 11, 0.20) !important;
+  color: #fde68a !important;
+}
+
+/* Right login panel wrapper */
+html.dark .login-panel-wrap {
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 42px !important;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(124, 58, 237, 0.22), transparent 28%),
+    radial-gradient(circle at 90% 85%, rgba(34, 211, 238, 0.12), transparent 28%),
+    linear-gradient(180deg, #0b1220 0%, #111827 100%) !important;
+}
+
+/* Main login card - dark glass, readable */
+html.dark .login-card {
+  width: min(100%, 460px) !important;
+  position: relative !important;
+  padding: 34px !important;
+  border-radius: 34px !important;
+  background:
+    linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98)) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow:
+    0 35px 110px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(99, 102, 241, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(22px) !important;
+  color: #f8fafc !important;
+}
+
+/* Card text */
+html.dark .login-card,
+html.dark .login-card h2,
+html.dark .login-card label,
+html.dark .login-card p,
+html.dark .login-card span,
+html.dark .login-card div {
+  color: #f8fafc !important;
+}
+
+html.dark .login-card h2 {
+  color: #ffffff !important;
+  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .login-subtitle,
+html.dark .register-line,
+html.dark .remember {
+  color: #cbd5e1 !important;
+}
+
+html.dark .login-card label {
+  color: #e2e8f0 !important;
+}
+
+/* Sparkle icon */
+html.dark .login-sparkle {
+  background: rgba(99, 102, 241, 0.20) !important;
+  color: #c4b5fd !important;
+  border: 1px solid rgba(129, 140, 248, 0.32) !important;
+}
+
+/* Role tabs */
+html.dark .role-tabs {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark .role-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border: none !important;
+}
+
+html.dark .role-btn:hover {
+  background: rgba(99, 102, 241, 0.14) !important;
+  color: #ffffff !important;
+}
+
+html.dark .role-btn.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 34px rgba(99, 102, 241, 0.36) !important;
+}
+
+/* Input wrapper */
+html.dark .input-wrap {
+  height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 15px !important;
+  border: 1px solid rgba(148, 163, 184, 0.30) !important;
+  border-radius: 17px !important;
+  background: rgba(11, 18, 32, 0.92) !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+html.dark .input-wrap:focus-within {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.16) !important;
+}
+
+html.dark .input-wrap svg {
+  color: #c4b5fd !important;
+}
+
+/* Actual inputs */
+html.dark .input-wrap input {
+  background: transparent !important;
+  color: #f8fafc !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html.dark .input-wrap input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Browser autofill fix */
+html.dark .input-wrap input:-webkit-autofill,
+html.dark .input-wrap input:-webkit-autofill:hover,
+html.dark .input-wrap input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc !important;
+  box-shadow: 0 0 0 1000px #0b1220 inset !important;
+  border: none !important;
+}
+
+/* Eye button */
+html.dark .icon-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.dark .icon-btn:hover {
+  color: #ffffff !important;
+}
+
+/* Remember checkbox */
+html.dark .remember input {
+  accent-color: #8b5cf6 !important;
+}
+
+/* Links */
+html.dark .link-btn,
+html.dark .register-line button {
+  color: #a78bfa !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+html.dark .link-btn:hover,
+html.dark .register-line button:hover {
+  color: #c4b5fd !important;
+}
+
+/* Sign in button */
+html.dark .sign-btn {
+  width: 100% !important;
+  height: 56px !important;
+  border: none !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 20px 48px rgba(99, 102, 241, 0.38),
+    0 0 28px rgba(139, 92, 246, 0.16) !important;
+}
+
+html.dark .sign-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 28px 64px rgba(99, 102, 241, 0.48),
+    0 0 34px rgba(139, 92, 246, 0.22) !important;
+}
+
+/* Divider */
+html.dark .divider {
+  color: #94a3b8 !important;
+}
+
+html.dark .divider span {
+  background: rgba(148, 163, 184, 0.26) !important;
+}
+
+/* Social login buttons */
+html.dark .social-row button {
+  min-height: 44px !important;
+  background: rgba(11, 18, 32, 0.88) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow: none !important;
+}
+
+html.dark .social-row button:hover {
+  background: rgba(99, 102, 241, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(129, 140, 248, 0.42) !important;
+}
+
+/* Demo credentials box */
+html.dark .demo-box {
+  background: rgba(11, 18, 32, 0.86) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark .demo-box strong {
+  color: #f8fafc !important;
+}
+
+html.dark .demo-box p {
+  color: #cbd5e1 !important;
+}
+
+html.dark .demo-box > span {
+  color: #a78bfa !important;
+}
+
+/* Orbs and orbit visibility */
+html.dark .orb-one {
+  background: rgba(99, 102, 241, 0.24) !important;
+}
+
+html.dark .orb-two {
+  background: rgba(34, 211, 238, 0.18) !important;
+}
+
+html.dark .orb-three {
+  background: rgba(236, 72, 153, 0.16) !important;
+}
+
+html.dark .orbit {
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+/* Prevent global dark button rules from breaking login */
+html.dark .login-card button,
+html.dark .login-panel-wrap button,
+html.dark .login-hero button {
+  font-family: inherit !important;
+}
+
+/* Mobile login dark fix */
+@media (max-width: 1024px) {
+  html.dark .login-shell {
+    grid-template-columns: 1fr !important;
+  }
+
+  html.dark .login-hero {
+    min-height: 420px !important;
+  }
+
+  html.dark .login-panel-wrap {
+    min-height: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html.dark .login-panel-wrap {
+    padding: 24px 16px !important;
+  }
+
+  html.dark .login-card {
+    padding: 24px !important;
+    border-radius: 26px !important;
+  }
+}
+/* =========================================================
+   SUPPORT COPILOT FINAL CHAT THEME
+   Uses real semantic classes from src/components/Chat.jsx
+   ========================================================= */
+.chat-page {
+  background:
+    radial-gradient(circle at 16% 8%, rgba(99, 102, 241, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.1), transparent 30%),
+    var(--bg);
+  color: var(--text);
+}
+
+.chat-header,
+.chat-composer,
+.chat-order-sidebar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-color: var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.chat-canvas {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.16), transparent 25%),
+    radial-gradient(circle at 82% 72%, rgba(6, 182, 212, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-muted) 70%, transparent), var(--bg));
+}
+
+.chat-bubble {
+  max-width: min(760px, 86%);
+  border-radius: 1.25rem;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+}
+
+.chat-bubble-ai {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 0.35rem;
+}
+
+.chat-bubble-user {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed 68%, #06b6d4);
+  color: #fff;
+  border-bottom-right-radius: 0.35rem;
+  box-shadow: 0 18px 50px rgba(79, 70, 229, 0.24);
+}
+
+.chat-chip,
+.chat-attachment-chip,
+.chat-icon-button,
+.chat-input,
+.chat-order-card {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+}
+
+.chat-chip {
+  border-radius: 999px;
+  padding: 0.46rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.chat-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+
+.chat-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.chat-icon-button {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  border-radius: 1rem;
+  padding: 0.85rem;
+  color: var(--text-muted);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.chat-icon-button:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  color: var(--primary);
+}
+
+.chat-icon-button.is-listening {
+  color: #ef4444;
+  border-color: color-mix(in srgb, #ef4444 35%, var(--border));
+  background: color-mix(in srgb, #ef4444 10%, var(--surface));
+}
+
+.chat-input {
+  height: 50px;
+  border-radius: 1rem;
+  padding: 0 1rem;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.chat-send-button {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #4f46e5, #8b5cf6, #06b6d4);
+  color: #fff;
+  box-shadow: 0 18px 45px rgba(79, 70, 229, 0.24);
+}
+
+.chat-send-button:disabled {
+  opacity: 0.55;
+}
+
+.chat-order-card {
+  width: 100%;
+  text-align: left;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.07);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.chat-order-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.chat-status-pill {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface-muted));
+  color: var(--primary);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+html.dark .chat-page {
+  background:
+    radial-gradient(circle at 14% 0%, rgba(124, 58, 237, 0.22), transparent 30%),
+    radial-gradient(circle at 86% 8%, rgba(6, 182, 212, 0.15), transparent 30%),
+    linear-gradient(135deg, #070b16 0%, #0b1120 48%, #111827 100%) !important;
+}
+
+html.dark .chat-header,
+html.dark .chat-composer,
+html.dark .chat-order-sidebar {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark .chat-canvas {
+  background:
+    radial-gradient(circle at 26% 10%, rgba(124, 58, 237, 0.2), transparent 30%),
+    radial-gradient(circle at 76% 70%, rgba(6, 182, 212, 0.11), transparent 35%),
+    linear-gradient(180deg, #0b1120 0%, #101827 100%) !important;
+}
+
+html.dark .chat-bubble-ai,
+html.dark .chat-chip,
+html.dark .chat-attachment-chip,
+html.dark .chat-icon-button,
+html.dark .chat-input,
+html.dark .chat-order-card {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .chat-chip {
+  color: #c4b5fd !important;
+  background: rgba(99, 102, 241, 0.16) !important;
+}
+
+html.dark .chat-chip:hover {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.55), rgba(6, 182, 212, 0.35)) !important;
+  color: #fff !important;
+}
+
+html.dark .chat-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.dark .chat-order-card:hover {
+  background: rgba(51, 65, 85, 0.92) !important;
+}
+
+html.dark .chat-status-pill {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #e0e7ff !important;
+}
